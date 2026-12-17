@@ -1,15 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 import { PageShell } from "@/components/site/page-shell";
 import { JsonLd } from "@/components/json-ld";
 import { articleByline, breadcrumbLd, CONTENT_UPDATED, MAINTAINER } from "@/lib/structured-data";
-import { miningConfig, APP_URL } from "@/lib/mining";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://katpool.com";
-const TITLE = "Kaspa ASIC Miners — Supported Hardware & Setup | Kat Pool";
+const TITLE = "Kaspa ASIC Miners — Supported Hardware | Kat Pool";
 const DESCRIPTION =
-  "Which ASIC miners work for Kaspa (KAS) and how to configure them on Kat Pool: IceRiver KS series, Bitmain KS/KA series and Goldshell KA — stratum host, ports, vardiff and wallet setup.";
+  "Which ASIC miners work for Kaspa (KAS): IceRiver KS series, Bitmain KS/KA series, and Goldshell KA.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -49,16 +47,6 @@ const FAQ = [
     answer:
       "Any ASIC built for Kaspa's kHeavyHash algorithm works, including the IceRiver KS series (KS0 through KS7), Bitmain Antminer KS/KA series (KS3, KS5, KS5 Pro, KA3) and Goldshell KA units (KA Box, KA Box Pro, E-KA1M). GPUs can technically mine Kaspa but are no longer competitive against ASICs.",
   },
-  {
-    question: "How do I connect my Kaspa ASIC to Kat Pool?",
-    answer:
-      "In your miner's web interface, set the pool URL to stratum+tcp://kas.katpool.com on a port from 1111 to 8888 (vardiff is enabled on every port), set the worker username to your Kaspa wallet address, leave the password blank or as 'x', and save. No account is required.",
-  },
-  {
-    question: "Which port should I use on Kat Pool?",
-    answer:
-      "Every port from 1111 to 8888 uses variable difficulty (vardiff), so any port auto-adjusts to your hardware. Port 3333 is a solid default for most ASICs; larger farms can pick a higher-difficulty starting port to reduce share spam.",
-  },
 ];
 
 function faqLd() {
@@ -87,10 +75,6 @@ function articleLd() {
 }
 
 export default function AsicMinersPage() {
-  const cfg = miningConfig();
-  const firstPort = cfg.ports[0].port;
-  const lastPort = cfg.ports[cfg.ports.length - 1].port;
-
   return (
     <PageShell>
       <JsonLd
@@ -168,41 +152,6 @@ export default function AsicMinersPage() {
           </div>
         </section>
 
-        <section className="space-y-3">
-          <h2 className="text-xl font-semibold tracking-tight">How do I configure my ASIC for Kat Pool?</h2>
-          <p className="text-muted-foreground">
-            The setup is identical across vendors. In your miner&apos;s web interface, open the pool
-            configuration and enter:
-          </p>
-          <ol className="list-decimal space-y-2 pl-5 text-muted-foreground">
-            <li>
-              Pool URL:{" "}
-              <code className="rounded bg-background/60 px-1.5 py-0.5 font-mono text-sm text-foreground">
-                stratum+tcp://{cfg.host}
-              </code>{" "}
-              on any port from {firstPort} to {lastPort} (vardiff on every port; {cfg.recommended.port}{" "}
-              is a solid default).
-            </li>
-            <li>
-              Worker / username: your Kaspa wallet address (
-              <code className="rounded bg-background/60 px-1.5 py-0.5 font-mono text-sm text-foreground">kaspa:…</code>
-              ). Optionally append a worker name after a dot.
-            </li>
-            <li>
-              Password: leave blank or set to{" "}
-              <code className="rounded bg-background/60 px-1.5 py-0.5 font-mono text-sm text-foreground">x</code>. Save
-              and reboot if prompted.
-            </li>
-          </ol>
-          <p className="text-muted-foreground">
-            For full fee, reward and payout detail, see the{" "}
-            <Link href="/kaspa-mining-pool" className="text-primary underline-offset-2 hover:underline">
-              Kaspa mining pool guide
-            </Link>
-            .
-          </p>
-        </section>
-
         <section className="space-y-5">
           <h2 className="text-xl font-semibold tracking-tight">Frequently asked questions</h2>
           <dl className="space-y-5">
@@ -215,27 +164,6 @@ export default function AsicMinersPage() {
           </dl>
         </section>
 
-        <section className="flex flex-col gap-3 rounded-2xl border border-primary/20 bg-primary/[0.06] p-6 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <h2 className="text-lg font-semibold tracking-tight">Point your miner at Kat Pool</h2>
-            <p className="text-sm text-muted-foreground">Estimate earnings or open the dashboard.</p>
-          </div>
-          <div className="flex gap-3">
-            <Link
-              href="/kaspa-mining-calculator"
-              className="inline-flex items-center gap-1.5 rounded-full border border-border px-4 py-2 text-sm text-muted-foreground transition hover:border-primary/40 hover:text-foreground"
-            >
-              Calculator
-            </Link>
-            <a
-              href={`${APP_URL}/start`}
-              className="inline-flex items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition hover:brightness-110"
-            >
-              Start mining
-              <ArrowRight className="size-3.5" />
-            </a>
-          </div>
-        </section>
       </article>
     </PageShell>
   );

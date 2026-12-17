@@ -162,9 +162,9 @@ export const FAQ_ITEMS: FaqItem[] = [
       "Kat Pool uses a PROP (proportional) reward scheme: each matured block's reward is shared across miners by their contribution over a recent-share window. The minimum payout is 10 KAS, and a portion of fees is returned as NACHO (KRC-20) at each payout cycle.",
   },
   {
-    question: "How do I start mining Kaspa on Kat Pool?",
+    question: "Can I start mining on Kat Pool?",
     answer:
-      "Point your miner at the anycast stratum host kas.katpool.com (ports 1111–8888, vardiff on every port), set your username to your Kaspa wallet address, and start hashing. Anycast routes you to the nearest of seven global regions automatically.",
+      "No. Kat Pool stops accepting shares on December 31, 2026. Rewards already earned are paid automatically on the normal cycle. We recommend RKStratum for easy solo mining: https://rkstratum.rustykaspa.org/bridges?connect=1",
   },
   {
     question: "Is Kat Pool open source?",

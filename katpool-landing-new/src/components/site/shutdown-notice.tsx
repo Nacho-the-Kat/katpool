@@ -26,7 +26,16 @@ export function ShutdownNotice() {
           <p className="mt-1 text-[0.8125rem] leading-relaxed text-amber-100/80 sm:text-sm">
             Kat Pool shuts down operations on December 31, 2026. Rewards already earned will be
             paid automatically on the normal cycle. Miners still pointed at Kat Pool will stop
-            being able to submit shares that day. We recommend solo mining instead.
+            being able to submit shares that day. We recommend{" "}
+            <a
+              href="https://rkstratum.rustykaspa.org/bridges?connect=1"
+              className="font-medium text-amber-50 underline decoration-amber-200/50 underline-offset-2 transition hover:decoration-amber-50"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              RKStratum
+            </a>{" "}
+            for easy solo mining.
           </p>
         </div>
       </div>

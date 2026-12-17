@@ -8,7 +8,6 @@ import { APP_ORIGIN } from "@/lib/brand";
  */
 const ROUTES: { path: string; priority: number; changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"] }[] = [
   { path: "/", priority: 1, changeFrequency: "always" },
-  { path: "/start", priority: 0.9, changeFrequency: "monthly" },
   { path: "/blocks", priority: 0.8, changeFrequency: "hourly" },
   { path: "/payouts", priority: 0.8, changeFrequency: "hourly" },
   { path: "/leaders", priority: 0.7, changeFrequency: "hourly" },

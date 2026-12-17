@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 import { PageShell } from "@/components/site/page-shell";
 import { JsonLd } from "@/components/json-ld";
 import { MiningCalculator } from "@/components/calculator/mining-calculator";
 import { articleByline, breadcrumbLd, CONTENT_UPDATED, MAINTAINER } from "@/lib/structured-data";
-import { miningConfig, APP_URL } from "@/lib/mining";
+import { miningConfig } from "@/lib/mining";
 import { fetchKaspaNetwork, type KaspaNetwork } from "@/lib/kaspa-network";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://katpool.com";
@@ -153,29 +152,6 @@ export default async function CalculatorPage() {
           </dl>
         </section>
 
-        <section className="flex flex-col gap-3 rounded-2xl border border-primary/20 bg-primary/[0.06] p-6 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <h2 className="text-lg font-semibold tracking-tight">Ready to mine?</h2>
-            <p className="text-sm text-muted-foreground">
-              Point your miner at Kat Pool — see the guide or supported hardware.
-            </p>
-          </div>
-          <div className="flex gap-3">
-            <Link
-              href="/kaspa-asic-miners"
-              className="inline-flex items-center gap-1.5 rounded-full border border-border px-4 py-2 text-sm text-muted-foreground transition hover:border-primary/40 hover:text-foreground"
-            >
-              ASIC guide
-            </Link>
-            <a
-              href={`${APP_URL}/start`}
-              className="inline-flex items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition hover:brightness-110"
-            >
-              Start mining
-              <ArrowRight className="size-3.5" />
-            </a>
-          </div>
-        </section>
       </article>
     </PageShell>
   );

@@ -2,7 +2,6 @@ import {
   Activity,
   Blocks,
   LayoutDashboard,
-  Pickaxe,
   Trophy,
   Wallet,
   type LucideIcon,
@@ -21,7 +20,6 @@ export interface NavItem {
 }
 
 export const NAV_ITEMS: NavItem[] = [
-  { href: "/start", label: "Start Mining", shortLabel: "Start", icon: Pickaxe, cta: true },
   { href: "/", label: "Overview", icon: LayoutDashboard, exact: true },
   { href: "/blocks", label: "Blocks", icon: Blocks },
   { href: "/payouts", label: "Payouts", icon: Wallet },

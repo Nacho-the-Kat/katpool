@@ -13,16 +13,12 @@ import { ShutdownNotice } from "@/components/site/shutdown-notice";
 import { SceneNav } from "./scene-nav";
 import { HeroScene } from "./scenes/hero-scene";
 import { EdgeScene } from "./scenes/edge-scene";
-import { ConnectScene } from "./scenes/connect-scene";
 import { FeesScene } from "./scenes/fees-scene";
-import { StartScene } from "./scenes/start-scene";
 
 const SCENES = [
   { id: "hero", label: "Home" },
   { id: "edge", label: "Edge" },
-  { id: "connect", label: "Connect" },
   { id: "fees", label: "Fees" },
-  { id: "start", label: "Start" },
 ] as const;
 
 type SceneId = (typeof SCENES)[number]["id"];
@@ -193,9 +189,7 @@ export function LandingApp({ initialStats }: { initialStats: MiningPoolStats | n
               <HeroScene stats={stats} syncing={syncing} onNext={() => goTo(index + 1)} />
             )}
             {sceneId === "edge" && <EdgeScene />}
-            {sceneId === "connect" && <ConnectScene />}
             {sceneId === "fees" && <FeesScene stats={stats} />}
-            {sceneId === "start" && <StartScene />}
           </motion.div>
         </AnimatePresence>
       </main>
