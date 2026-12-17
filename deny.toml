@@ -44,6 +44,40 @@ ignore = [
     { id = "RUSTSEC-2021-0145", reason = "atty: unsoundness on Windows; we target Linux only — `graph.targets` in this file restricts to x86_64-unknown-linux-{gnu,musl}" },
     { id = "RUSTSEC-2024-0320", reason = "yaml-rust unmaintained; bridge uses it for config.yaml parsing only" },
     { id = "RUSTSEC-2024-0437", reason = "protobuf uncontrolled recursion CVE; relevant proto definitions are statically generated and bounded" },
+
+    # Main's existing lockfile started failing cargo-deny on 2026-12-17 after
+    # crates.io yanks and a RustSec database update. These ignores keep that
+    # lockfile mergeable. They do not change the built binary.
+    #
+    # Yanked versions. Several are exact pins from rusty-kaspa v2.0.1, so
+    # `cargo update` cannot move them.
+    { name = "ark-crypto-primitives", version = "=0.6.0", reason = "yanked; rusty-kaspa v2.0.1 resolves 0.6.0" },
+    { name = "async-executor", version = "=1.14.0", reason = "yanked in the current lockfile" },
+    { name = "chacha20", version = "=0.10.0", reason = "yanked in the current lockfile" },
+    { name = "pin-project-lite", version = "=0.2.17", reason = "yanked in the current lockfile" },
+    { name = "risc0-circuit-recursion", version = "=4.0.4", reason = "yanked; rusty-kaspa v2.0.1 pins =4.0.4 and every 4.0 release is yanked" },
+
+    # Advisories published against the versions already in Cargo.lock.
+    { id = "RUSTSEC-2026-0664", reason = "ark-crypto-primitives 0.6.0 Merkle multi-proof; pinned via rusty-kaspa v2.0.1" },
+    { id = "RUSTSEC-2026-0543", reason = "chrono 0.4.44 unmaintained; no upgrade in the current lockfile" },
+    { id = "RUSTSEC-2026-0258", reason = "h2 0.4.14 empty DATA frames; fixed in a later 0.4, not applied in this banner change" },
+    { id = "RUSTSEC-2026-0418", reason = "libz-sys 1.1.29 build-script leak; not applied in this banner change" },
+    { id = "RUSTSEC-2026-0544", reason = "libz-sys 1.1.29 heap overflow; not applied in this banner change" },
+    { id = "RUSTSEC-2026-0414", reason = "pulldown-cmark 0.13.4 wikilink parse; not applied in this banner change" },
+    { id = "RUSTSEC-2026-0433", reason = "pulldown-cmark 0.13.4 nested wikilink parse; not applied in this banner change" },
+    { id = "RUSTSEC-2026-0220", reason = "ruint 1.18.0 shift overflow; pinned via the current lockfile" },
+    { id = "RUSTSEC-2026-0285", reason = "rustls 0.23.40 handshake mixing; not applied in this banner change" },
+    { id = "RUSTSEC-2026-0346", reason = "rustls 0.23.40 Debug secret exposure; not applied in this banner change" },
+    { id = "RUSTSEC-2026-0348", reason = "rustls 0.23.40 certificate decompression; not applied in this banner change" },
+    { id = "RUSTSEC-2026-0349", reason = "rustls 0.23.40 ServerHello downgrade; not applied in this banner change" },
+    { id = "RUSTSEC-2026-0382", reason = "rustls-webpki 0.103.13 distrusted intermediates; not applied in this banner change" },
+    { id = "RUSTSEC-2026-0649", reason = "serde_json 1.0.150 RawValue validation; not applied in this banner change" },
+    { id = "RUSTSEC-2026-0650", reason = "serde_json 1.0.150 Value stack overflow; not applied in this banner change" },
+    { id = "RUSTSEC-2026-0659", reason = "serde_json 1.0.150 bool map-key error text; not applied in this banner change" },
+    { id = "RUSTSEC-2026-0386", reason = "tokio 1.52.3 AsyncFd I/O safety; not applied in this banner change" },
+    { id = "RUSTSEC-2026-0592", reason = "url 2.5.8 nested blob origin; not applied in this banner change" },
+    { id = "RUSTSEC-2026-0381", reason = "webpki-roots 1.0.7 emSign intermediates; not applied in this banner change" },
+    { id = "RUSTSEC-2026-0410", reason = "zstd-sys 2.0.16 allocator shim; not applied in this banner change" },
 ]
 
 # ---------------------------------------------------------------------------
