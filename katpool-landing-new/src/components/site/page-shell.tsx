@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ArrowRight, Github } from "lucide-react";
 import { APP_URL, GITHUB_URL, TWITTER_URL } from "@/lib/mining";
 import { XIcon } from "@/components/x-icon";
+import { ShutdownNotice } from "@/components/site/shutdown-notice";
 
 /**
  * Server-rendered chrome for static content/SEO pages (guide, comparison).
@@ -15,7 +16,9 @@ import { XIcon } from "@/components/x-icon";
 export function PageShell({ children }: { children: ReactNode }) {
   return (
     <div className="landing-aurora h-[100dvh] w-full overflow-y-auto overflow-x-hidden bg-brand-bg text-foreground [-webkit-overflow-scrolling:touch]">
-      <header className="sticky top-0 z-40 border-b border-white/[0.06] bg-brand-bg/95 backdrop-blur">
+      <div className="sticky top-0 z-40">
+        <ShutdownNotice />
+        <header className="border-b border-white/[0.06] bg-brand-bg/95 backdrop-blur">
         <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-5 sm:h-[4.5rem] sm:px-6">
           <Link href="/" className="flex items-center" aria-label="Kat Pool home">
             <Image
@@ -46,7 +49,8 @@ export function PageShell({ children }: { children: ReactNode }) {
             </a>
           </div>
         </div>
-      </header>
+        </header>
+      </div>
 
       <main className="mx-auto max-w-3xl px-5 py-12 sm:px-6 sm:py-16">{children}</main>
 
