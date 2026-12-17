@@ -9,6 +9,7 @@ import type { MiningPoolStats } from "@/lib/pool-stats";
 import { usePoolStats } from "@/hooks/use-pool-stats";
 import { APP_URL, GITHUB_URL, TWITTER_URL } from "@/lib/mining";
 import { XIcon } from "@/components/x-icon";
+import { ShutdownNotice } from "@/components/site/shutdown-notice";
 import { SceneNav } from "./scene-nav";
 import { HeroScene } from "./scenes/hero-scene";
 import { EdgeScene } from "./scenes/edge-scene";
@@ -121,8 +122,10 @@ export function LandingApp({ initialStats }: { initialStats: MiningPoolStats | n
   }, [sceneId]);
 
   return (
-    <div className="landing-aurora relative h-[100dvh] w-full overflow-hidden bg-brand-bg text-foreground">
-      {/* Ambient grid */}
+    <div className="landing-aurora flex h-[100dvh] w-full flex-col overflow-hidden bg-brand-bg text-foreground">
+      <ShutdownNotice />
+      <div className="relative min-h-0 flex-1">
+        {/* Ambient grid */}
       <div className="pointer-events-none absolute inset-0 opacity-[0.14]" aria-hidden>
         <div
           className="grid-drift absolute inset-[-48px] bg-[linear-gradient(oklch(1_0_0/6%)_1px,transparent_1px),linear-gradient(90deg,oklch(1_0_0/6%)_1px,transparent_1px)] bg-size-[48px_48px]"
@@ -197,7 +200,8 @@ export function LandingApp({ initialStats }: { initialStats: MiningPoolStats | n
         </AnimatePresence>
       </main>
 
-      <SceneNav scenes={SCENES} active={index} onSelect={goTo} />
+        <SceneNav scenes={SCENES} active={index} onSelect={goTo} />
+      </div>
     </div>
   );
 }
