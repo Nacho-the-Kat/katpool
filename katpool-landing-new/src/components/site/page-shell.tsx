@@ -60,9 +60,6 @@ export function PageShell({ children }: { children: ReactNode }) {
             <Link href="/" className="transition hover:text-foreground">
               Home
             </Link>
-            <Link href="/kaspa-mining-pool" className="transition hover:text-foreground">
-              Mining guide
-            </Link>
             <Link href="/compare" className="transition hover:text-foreground">
               Compare pools
             </Link>

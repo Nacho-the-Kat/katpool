@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, Github, ShieldCheck, Globe2, Coins } from "lucide-react";
+import { Github, ShieldCheck, Globe2, Coins } from "lucide-react";
 import { PageShell } from "@/components/site/page-shell";
 import { JsonLd } from "@/components/json-ld";
 import {
@@ -10,7 +10,7 @@ import {
   CONTENT_UPDATED,
   MAINTAINER,
 } from "@/lib/structured-data";
-import { miningConfig, APP_URL, GITHUB_URL, TWITTER_URL } from "@/lib/mining";
+import { miningConfig, GITHUB_URL, TWITTER_URL } from "@/lib/mining";
 import { XIcon } from "@/components/x-icon";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://katpool.com";
@@ -148,29 +148,6 @@ export default function AboutPage() {
           </div>
         </section>
 
-        <section className="flex flex-col gap-3 rounded-2xl border border-primary/20 bg-primary/[0.06] p-6 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <h2 className="text-lg font-semibold tracking-tight">Start mining Kaspa</h2>
-            <p className="text-sm text-muted-foreground">
-              Read the guide or open the live dashboard.
-            </p>
-          </div>
-          <div className="flex gap-3">
-            <Link
-              href="/kaspa-mining-pool"
-              className="inline-flex items-center gap-1.5 rounded-full border border-border px-4 py-2 text-sm text-muted-foreground transition hover:border-primary/40 hover:text-foreground"
-            >
-              Mining guide
-            </Link>
-            <a
-              href={APP_URL}
-              className="inline-flex items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition hover:brightness-110"
-            >
-              Open dashboard
-              <ArrowRight className="size-3.5" />
-            </a>
-          </div>
-        </section>
       </article>
     </PageShell>
   );

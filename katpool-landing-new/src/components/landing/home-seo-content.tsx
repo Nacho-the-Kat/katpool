@@ -14,7 +14,6 @@ import { miningConfig, APP_URL } from "@/lib/mining";
  */
 export function HomeSeoContent() {
   const cfg = miningConfig();
-  const ports = cfg.ports.map((p) => p.port).join(", ");
 
   return (
     <section className="sr-only" aria-label="About Kat Pool">
@@ -25,14 +24,6 @@ export function HomeSeoContent() {
         and rebates part of the {cfg.toplineFeePercent}% pool fee as NACHO — an effective fee of about{" "}
         {cfg.displayFeePercent}%, and 0% for NACHO token and Nacho Kats / KATCLAIM NFT holders. The
         minimum payout is {cfg.minPayoutKas} KAS.
-      </p>
-
-      <h2>How to start mining Kaspa on Kat Pool</h2>
-      <p>
-        Point your ASIC at stratum+tcp://{cfg.host} on a port from {ports} (vardiff on every port;{" "}
-        {cfg.recommended.port} is a solid default), set the worker username to your Kaspa wallet
-        address, and start hashing. No account or signup is required. Anycast routes you to the nearest
-        region and your address appears on the dashboard within a minute.
       </p>
 
       <h2>Why mine Kaspa on Kat Pool</h2>

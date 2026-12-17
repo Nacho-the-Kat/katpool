@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, Check, Minus } from "lucide-react";
+import { Check, Minus } from "lucide-react";
 import { PageShell } from "@/components/site/page-shell";
 import { JsonLd } from "@/components/json-ld";
 import { articleByline, breadcrumbLd, CONTENT_UPDATED, MAINTAINER } from "@/lib/structured-data";
-import { miningConfig, APP_URL } from "@/lib/mining";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://katpool.com";
 const TITLE = "Kat Pool vs HumPool — Kaspa Mining Pool Comparison";
@@ -79,8 +78,6 @@ function articleLd() {
 }
 
 export default function VsHumpool() {
-  const cfg = miningConfig();
-
   return (
     <PageShell>
       <JsonLd
@@ -160,19 +157,6 @@ export default function VsHumpool() {
           terms on each pool&apos;s own site.
         </p>
 
-        <section className="space-y-3">
-          <h2 className="text-xl font-semibold tracking-tight">How do I switch from HumPool to Kat Pool?</h2>
-          <p className="text-muted-foreground">
-            Repoint your miner to{" "}
-            <code className="rounded bg-background/60 px-1.5 py-0.5 font-mono text-sm text-foreground">
-              stratum+tcp://{cfg.host}
-            </code>{" "}
-            on any port from {cfg.ports[0].port} to {cfg.ports[cfg.ports.length - 1].port}, set the
-            username to your Kaspa wallet address, and save. No account, no signup — your hashrate
-            shows up on the Kat Pool dashboard within a minute.
-          </p>
-        </section>
-
         <section className="space-y-5">
           <h2 className="text-xl font-semibold tracking-tight">Frequently asked questions</h2>
           <dl className="space-y-5">
@@ -185,29 +169,6 @@ export default function VsHumpool() {
           </dl>
         </section>
 
-        <section className="flex flex-col gap-3 rounded-2xl border border-primary/20 bg-primary/[0.06] p-6 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <h2 className="text-lg font-semibold tracking-tight">Make the switch</h2>
-            <p className="text-sm text-muted-foreground">
-              Open the dashboard, or read the full mining guide first.
-            </p>
-          </div>
-          <div className="flex gap-3">
-            <Link
-              href="/kaspa-mining-pool"
-              className="inline-flex items-center gap-1.5 rounded-full border border-border px-4 py-2 text-sm text-muted-foreground transition hover:border-primary/40 hover:text-foreground"
-            >
-              Mining guide
-            </Link>
-            <a
-              href={`${APP_URL}/start`}
-              className="inline-flex items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition hover:brightness-110"
-            >
-              Start mining
-              <ArrowRight className="size-3.5" />
-            </a>
-          </div>
-        </section>
       </article>
     </PageShell>
   );

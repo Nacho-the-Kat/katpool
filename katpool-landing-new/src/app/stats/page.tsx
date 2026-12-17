@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 import { PageShell } from "@/components/site/page-shell";
 import { JsonLd } from "@/components/json-ld";
 import { articleByline, breadcrumbLd } from "@/lib/structured-data";
@@ -169,29 +168,6 @@ export default async function StatsPage() {
           </section>
         )}
 
-        <section className="flex flex-col gap-3 rounded-2xl border border-primary/20 bg-primary/[0.06] p-6 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <h2 className="text-lg font-semibold tracking-tight">Start mining Kaspa</h2>
-            <p className="text-sm text-muted-foreground">
-              Read the guide, or compare Kat Pool with other pools.
-            </p>
-          </div>
-          <div className="flex gap-3">
-            <Link
-              href="/compare"
-              className="inline-flex items-center gap-1.5 rounded-full border border-border px-4 py-2 text-sm text-muted-foreground transition hover:border-primary/40 hover:text-foreground"
-            >
-              Compare pools
-            </Link>
-            <Link
-              href="/kaspa-mining-pool"
-              className="inline-flex items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition hover:brightness-110"
-            >
-              Mining guide
-              <ArrowRight className="size-3.5" />
-            </Link>
-          </div>
-        </section>
       </article>
     </PageShell>
   );

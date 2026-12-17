@@ -7,7 +7,6 @@ import { XIcon } from "@/components/x-icon";
 import { GITHUB_URL, TWITTER_URL, SITE_URL } from "@/lib/brand";
 
 const RESOURCE_LINKS: { label: string; href: string }[] = [
-  { label: "Mining guide", href: `${SITE_URL}/kaspa-mining-pool` },
   { label: "Compare pools", href: `${SITE_URL}/compare` },
   { label: "Mining calculator", href: `${SITE_URL}/kaspa-mining-calculator` },
   { label: "Blog", href: `${SITE_URL}/blog` },

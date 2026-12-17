@@ -2,8 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowRight, Trophy } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Trophy } from "lucide-react";
 import { Panel } from "@/components/dashboard/panel";
 import { RangeToggle } from "@/components/dashboard/range-toggle";
 import { EmptyState, ErrorState, LoadingRows } from "@/components/dashboard/states";
@@ -60,16 +59,7 @@ export function LeaderboardTable({ limit = 50, compact = false }: { limit?: numb
           <EmptyState
             icon={<Trophy className="size-6" />}
             title="No active miners yet"
-            description="The leaderboard fills the moment miners start submitting shares to the pool."
-            action={
-              !compact ? (
-                <Button asChild size="sm">
-                  <Link href="/start">
-                    Start mining <ArrowRight className="size-3.5" />
-                  </Link>
-                </Button>
-              ) : null
-            }
+            description="The leaderboard fills from accepted shares over the selected window."
           />
         </div>
       ) : (

@@ -108,7 +108,7 @@ export function HeroScene({ stats, syncing, onNext }: HeroSceneProps) {
             href={APP_URL}
             className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-medium text-primary-foreground shadow-[0_0_48px_oklch(0.82_0.15_184/30%)] transition hover:brightness-110"
           >
-            Start mining
+            Open dashboard
             <ArrowDown className="size-4 rotate-[-90deg]" />
           </a>
           <button
