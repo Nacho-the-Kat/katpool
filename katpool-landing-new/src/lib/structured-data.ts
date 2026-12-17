@@ -164,7 +164,7 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     question: "Can I start mining on Kat Pool?",
     answer:
-      "No. Kat Pool stops accepting shares on December 31, 2026. Rewards already earned are paid automatically on the normal cycle. We recommend solo mining instead.",
+      "No. Kat Pool stops accepting shares on December 31, 2026. Rewards already earned are paid automatically on the normal cycle. We recommend RKStratum for easy solo mining: https://rkstratum.rustykaspa.org/bridges?connect=1",
   },
   {
     question: "Is Kat Pool open source?",
